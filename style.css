@@ -9162,3 +9162,85 @@ html.is-scrolling .project-card {
     margin-inline: 0;
   }
 }
+
+/* ==========================================================================
+   HERO — HIÉRARCHIE TYPOGRAPHIQUE ÉQUILIBRÉE & CADRAGE ABOVE-THE-FOLD
+   ========================================================================== */
+.hero {
+  padding-block: calc(var(--nav-height) + clamp(1.6rem, 3vw, 2.75rem)) clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.hero-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.72fr);
+  gap: clamp(2rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.hero-title,
+[data-theme="light"] .hero-title {
+  max-inline-size: 24ch;
+  margin-block-start: 0.95rem;
+  font-size: clamp(2.1rem, 1.25rem + 2.15vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-title span {
+  text-wrap: balance;
+}
+
+.hero-title-accent {
+  margin-block-start: 0.06em;
+}
+
+.hero-lead,
+[data-theme="light"] .hero-lead {
+  max-inline-size: 54ch;
+  margin-block-start: 1.15rem;
+  font-size: clamp(0.98rem, 0.9rem + 0.28vw, 1.12rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+[data-theme="light"] .hero-lead {
+  color: #354a5d;
+}
+
+.hero-lead strong {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.hero-actions {
+  margin-block-start: 1.35rem;
+}
+
+.hero-card,
+[data-theme="light"] .hero-card {
+  min-block-size: clamp(420px, 56dvh, 495px);
+}
+
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(290px, 0.72fr);
+    gap: 2rem;
+  }
+
+  .hero-card,
+  [data-theme="light"] .hero-card {
+    min-block-size: 420px;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-title,
+  [data-theme="light"] .hero-title {
+    max-inline-size: 18ch;
+    font-size: clamp(2rem, 1.2rem + 4vw, 2.85rem);
+  }
+}
