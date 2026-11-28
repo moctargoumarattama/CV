@@ -9073,3 +9073,92 @@ html.is-scrolling .signal-track {
 html.is-scrolling .project-card {
   pointer-events: none;
 }
+
+/* ==========================================================================
+   SECTION #about — STRUCTURE ÉQUILIBRÉE (BANDEAU INTRO + 3 PILIERS ALIGNÉS)
+   ========================================================================== */
+.about-content {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  max-inline-size: 1040px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+.about-content > p,
+[data-theme="light"] .about-content > p {
+  min-block-size: 0;
+  max-inline-size: none;
+  padding-block: clamp(1.2rem, 2.2vw, 1.55rem);
+  padding-inline: clamp(1.35rem, 3vw, 2.25rem);
+  border-radius: 22px;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow: clip;
+}
+
+.about-content > p::before {
+  margin-inline: auto;
+  margin-block-end: 0.75rem;
+}
+
+.about .focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 0;
+  align-content: start;
+}
+
+.about .focus-grid article,
+[data-theme="light"] .about .focus-grid article,
+.about .focus-grid article:nth-child(3) {
+  grid-column: auto;
+  grid-row: span 3;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  grid-template-rows: subgrid;
+  row-gap: 0.5rem;
+  min-block-size: 0;
+  width: auto;
+  padding: 1.35rem 1.4rem;
+  border-radius: 22px;
+}
+
+.about .focus-grid h3 {
+  margin-block: 0.35rem 0;
+}
+
+.about .focus-grid p {
+  margin-block: 0;
+}
+
+@media (max-width: 780px) {
+  .about .focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .about .focus-grid article,
+  [data-theme="light"] .about .focus-grid article,
+  .about .focus-grid article:nth-child(3) {
+    grid-column: auto;
+    grid-row: auto;
+    grid-template-rows: auto auto 1fr;
+    min-block-size: 0;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .about-content > p,
+  [data-theme="light"] .about-content > p {
+    text-align: start;
+    text-wrap: pretty;
+    font-size: 0.96rem;
+  }
+
+  .about-content > p::before {
+    margin-inline: 0;
+  }
+}
